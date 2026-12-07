@@ -55,3 +55,29 @@ export function updateTruck(token, id, values) {
 export function archiveTruck(token, id) {
   return request(`/trucks/${id}/archive`, token, { method: "PATCH" });
 }
+
+export function fetchTrips(token) {
+  return request("/trips", token);
+}
+
+export function fetchTrailers(token) {
+  return request("/trailers", token);
+}
+
+export function fetchTripById(token, id) {
+  return request(`/trips/${id}`, token);
+}
+
+export function updateTripStatus(token, id, status) {
+  return request(`/trips/${id}/status`, token, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
+  });
+}
+
+export function updateTripData(token, id, values) {
+  return request(`/trips/${id}/data`, token, {
+    method: "PATCH",
+    body: JSON.stringify(values),
+  });
+}
